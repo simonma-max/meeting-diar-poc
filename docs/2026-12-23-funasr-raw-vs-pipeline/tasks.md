@@ -78,7 +78,7 @@
   - `meeting-diar-poc-retired` 的彻底删除需 `delete_repo` 权限，尚未完成；
   - GitHub profile、简历中的 Meeting 项目链接/指标尚未与本次最终结果同步。
 
-**Phase 4 出口**：文档已落盘；本地 commit 可追踪；GitHub profile/简历本地已同步；远端 push、旧仓库删除仍以未完成状态明确记录，不伪装为已发布或已删除。
+**Phase 4 出口**：文档已落盘；本地 commit 可追踪；GitHub profile 已推送、6 份简历已在本地同步；新仓库远端 push、旧仓库删除仍以未完成状态明确记录，不伪装为已发布或已删除。
 
 ## 收尾
 
