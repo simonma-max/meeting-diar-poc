@@ -1,0 +1,275 @@
+# ============================================================
+# ASR 参数（mode=asr / full，执行到 final_merge_dedup）
+# 说明：MOSS-TD 是唯一转录管线；MOSS 只负责转写已切好的 chunk。
+# ============================================================
+audio:
+  target_sample_rate: 16000
+  channels: 1
+  dtype: float32
+
+denoise:
+  enabled: false
+  ab_test_enabled: false
+  service_url: http://localhost:8001/denoise
+  timeout_sec: 60
+  fallback_to_original: true
+
+silero_vad:
+  main_threshold: 0.5
+  min_speech_duration_ms: 300
+  # 同时作为 derive_silence_points 和 three_level_split L3 的静音阈值（单一来源）
+  min_silence_duration_ms: 1000
+
+split:
+  target_len: 240.0
+  min_len: 120.0
+  max_len: 240.0
+  search_window: 60.0
+  prefer_silence_dur: 3.0
+  fallback_silence_dur: 2.0
+  # 硬切 overlap；layer2 时间兼容容忍度自动取同一值（0=双边同时关闭）
+  hard_overlap: 3.0
+
+moss:
+  provider: funasr   # experiment: stage 5 raw from FunASR, keep all other stages
+  cli_path: ./external/transcribe.cpp/transcribe-cli.exe
+  model_path: ./models/MOSS-Transcribe-Diarize-Q6_K.gguf
+  backend: vulkan
+  device: 0
+  timeout_sec: 10800
+  n_ctx: 32768
+
+# 桥接缓存与校验（默认 disabled：当前生产音频以 VAD 静音切分为主，
+# 静音窗口的 embedding 不可靠，merge/split 会引入错误。
+# hardcut 场景建议开启。）
+bridge:
+  enabled: false
+  compute_when_disabled: false   # disabled 时是否仍计算诊断 bridge（默认关闭以省去 embedding）
+  reliability_guard_enabled: true
+  window: 5.0
+  min_speech_dur: 2.0
+  bridge_sim_merge_threshold: 0.75
+  bridge_sim_split_threshold: 0.60
+  cluster_sim_merge_threshold: 0.60
+  cluster_sim_split_threshold: 0.75
+  min_voice_ratio: 0.3
+
+merge_adjacent_segments:
+  # max_gap 同时被 final_merge_dedup 的相邻同 speaker 合并复用
+  max_gap: 1.0
+  max_merged_duration: 30.0
+
+embedding:
+  service: redimnet2
+  campplus:
+    model_path: ./models/speech_campplus_sv_zh-cn_16k/3dspeaker_speech_campplus_sv_zh-cn_16k-common.onnx
+    embedding_dim: 192
+    device: cpu
+  redimnet2:
+    model_path: ./models/ReDimNet2-B6-ONNX-FP32/ReDimNet2B6.onnx
+    embedding_dim: 192
+    device: cpu
+  eres2net:
+    model_path: ./models/speech_eres2net_base_sv_zh-cn_3dspeaker_16k/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx
+    model_name: speech_eres2net_base_sv_zh-cn_3dspeaker_16k-common
+    embedding_dim: 512
+    device: cpu
+  min_segment_duration: 3.0 # < 3s → short 路径
+  independent_segment_min_duration: 6.0 # >= 6s 独立段阈值
+  direct_extract_min: 6.0 # 普通路径直接提取下限
+  direct_extract_max: 8.0 # 普通路径直接提取上限
+  split_target_duration: 8.0 # > 8s 拼接后切分目标
+  silence_pad_ms: 100 # 拼接时静音缓冲
+  rule3_min_independent: 3 # 规则 3 最少独立段数
+  rule3_span_ratio: 0.5 # 规则 3 时间跨度比例
+  overlap_removal:
+    enabled: true
+    min_clean_duration: 0.3
+
+layer2_cahc:
+  threshold: 0.62
+  linkage: average
+  min_merge_consistency: 0.55
+  max_cluster_size_frac: 0.5
+  cannot_link: same_chunk
+  low_conf_threshold: 0.55
+  global_post_merge_similarity: 0.75
+  expected_speaker_count: null
+  fragment_duration_threshold: 10.0
+  # 时间冲突容忍度不再单独配置：由 split.hard_overlap 在 Layer2ClusterStage.run 中派生。
+  min_low_conf_assignment_similarity: 0.30
+  per_model:
+    campplus:
+      threshold: 0.5
+      min_merge_consistency: 0.55
+    redimnet2:
+      threshold: 0.5
+      min_merge_consistency: 0.55
+    eres2net:
+      threshold: 0.74
+      min_merge_consistency: 0.45
+      global_post_merge_similarity: 0.65
+      low_conf_threshold: 0.45
+
+output:
+  fragment_duration_threshold: 10.0
+
+# ============================================================
+# 共享 / 基础设施
+# ============================================================
+language:
+  source: zh
+
+performance:
+  max_total_duration_sec: 3600
+
+paths:
+  model_cache_dir: ./models
+  outputs_root: ./outputs
+  log_dir: ./logs
+  meta_dir: ./meta
+  db_path: data/pipeline.db
+  artifacts_root: data/artifacts
+
+logging:
+  level: INFO
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+  save_stage_outputs: false
+
+storage:
+  json_inline_threshold_kb: 512
+  keep_latest_only_in_outputs: true
+  archive_enabled: true
+  link_type: none
+
+retention:
+  enabled: false
+  cleanup_cron: 0 3 * * *
+  jobs_days: 90
+  stage_runs_days: 90
+  artifacts_days: 30
+  logs_days: 30
+  metrics_days: 90
+  max_db_size_mb: 500
+  keep_failed_jobs_days: 180
+  never_delete_tags:
+    - important
+
+ab_test:
+  dual_produce:
+    enabled: false
+    flows: []
+    comparison:
+      enabled: false
+      llm_judge: false
+  canary:
+    enabled: false
+    control: meeting_moss_v2
+    treatment: meeting_moss_v2
+    treatment_ratio: 1.0
+    route_by: content_hash
+
+run:
+  default_mode: asr
+  default_pipeline_type: meeting_moss_v2
+  force: false
+
+quality:
+  thresholds:
+    span_coverage_min: 0.95           # 首尾跨度覆盖最小值
+    sum_coverage_min: 0.40            # 时长累加覆盖最小值
+    sum_coverage_max: 0.80            # 时长累加覆盖最大值（> 0.90 危险）
+    silhouette_min: 0.30              # silhouette_score 最小值（sklearn 可选）
+    max_cluster_ratio_max: 0.50       # 最大 cluster 占比上限
+  baseline:
+    enabled: false                    # 是否开启基线对比
+    path: null                        # 基线文件路径（quality_baseline.json）
+    tolerance: 0.10                   # 退化容忍度（相对值）
+  overrides: {}
+  verbose_stdout: false
+
+pipeline_types:
+  meeting_moss_v2:
+    stages:
+      - denoise
+      - vad_silence_derivation
+      - three_level_split
+      - bridge_cache_builder
+      - moss_raw
+      - merge_adjacent_segments
+      - segment_embedding_extractor
+      - layer2_cluster
+      - bridge_validation
+      - final_merge_dedup
+      - correction
+      - minutes
+    asr_target: final_merge_dedup
+    template: meeting.md.j2
+    needs_topic_segmentation: false
+    needs_resolution: false
+    outputs:
+      - raw_transcript
+      - transcript
+      - summary
+      - report
+      - segments
+      - metrics
+      - audit_trail
+      - id_mapping_trace
+
+# ============================================================
+# REPORT 参数（mode=report / full：correction + minutes + report）
+# ============================================================
+llm:
+  provider: llama_cpp
+  base_url: http://localhost:18081/v1
+  model_name: qwen3.6-35b-a3b-thinking
+  temperature: 0.3
+  max_tokens: 40960
+  correction_enabled: false
+  correction_batch_size: 50
+  correction_model_name: ""
+  correction_temperature: 0.1
+  correction_max_tokens: 40960
+  protected_terms: []
+  minutes_enabled: true
+  timeout_sec: 300
+  stage8:
+    summarize_opinions: true
+    summarize_long_opinions: false
+    max_opinion_chars: 150
+    resolution_confidence_threshold: 0.7
+
+timeline:
+  enabled: true
+  window_sec: 300
+  max_windows: 20
+  dominant_min_ratio: 0.6
+  summary_mode: llm
+  summary_max_chars: 50
+  summary_max_sentences: 5
+  time_format: relative
+  llm:
+    chunk_duration_min: 60
+    max_tokens_per_chunk: 15000
+    max_workers: 4
+    timeout_sec: 60
+
+subtitles:
+  enabled: true
+  translation:
+    enabled: true
+    target_language: zh
+
+report_templates:
+  default: meeting
+  available:
+    meeting:
+      path: meeting.md.j2
+      description: 默认会议纪要
+    formal:
+      path: meeting_formal.md.j2
+      description: 正式公文风格
+    brief:
+      path: meeting_brief.md.j2
+      description: 精简版

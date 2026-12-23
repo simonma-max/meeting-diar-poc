@@ -1,0 +1,19 @@
+你是一个会议纪要整理助手。以下是会议"{{ topic_title }}"议题下的发言记录。
+请对每位发言人的观点进行精炼总结，并提取其中的决议/行动项。
+
+要求：
+1. 输出 JSON 数组，每个元素包含 speaker、opinion、resolutions 字段
+2. opinion: 精炼后的观点（不超过 {{ max_opinion_chars }} 字符），去除口语/语气词/重复
+3. resolutions: 该观点中的决议/行动项列表（无则为空数组）
+4. 保持原意，不增删信息，不编造原文没有的信息
+5. 使用陈述句，客观准确
+
+发言记录：
+{% for group in grouped_speeches %}
+--- {{ group.speaker_id }} ---
+{% for text in group.texts %}
+- {{ text }}
+{% endfor %}
+{% endfor %}
+
+输出 JSON 数组（不要代码块标记，不要解释）：

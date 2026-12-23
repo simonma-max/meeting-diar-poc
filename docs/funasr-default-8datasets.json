@@ -1,0 +1,194 @@
+{
+  "config": {
+    "funasr_version": "1.4.15",
+    "asr_model": "F:\\learn\\cursor_projects\\meeting_minutes_agent-rewrite\\models\\iic\\speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch",
+    "vad_model": "F:\\learn\\cursor_projects\\meeting_minutes_agent-rewrite\\models\\iic\\speech_fsmn_vad_zh-cn-16k-common-pytorch",
+    "punc_model": "F:\\learn\\cursor_projects\\meeting_minutes_agent-rewrite\\models\\iic\\punc_ct-transformer_cn-en-common-vocab471067-large",
+    "spk_model": "F:\\learn\\cursor_projects\\meeting_minutes_agent-rewrite\\models\\iic\\speech_campplus_sv_zh-cn_16k-common",
+    "device": "cpu",
+    "ncpu": 4,
+    "hub": "ms",
+    "spk_mode": "punc_segment (FunASR default)",
+    "vad_kwargs": "{} (FunASR default)",
+    "generate_kwargs": {
+      "batch_size_s": 300,
+      "return_spk_res": "FunASR default(True)"
+    },
+    "notes": "FunASR 1.4.15 built-in diarization, default call parameters; no pipeline VAD/split/cluster/bridge, no custom post-processing. sentence_info spk labels are taken as returned. paraformer-zh alias maps to SeacoParaformer large.",
+    "model_load_seconds": 36.4,
+    "asr_alias": "paraformer-zh",
+    "vad_alias": "fsmn-vad",
+    "punc_alias": "ct-punc",
+    "spk_alias": "cam++"
+  },
+  "rows": [
+    {
+      "dataset": "R8001_M8004",
+      "audio": "R8001_M8004_MS801.wav",
+      "n_segments": 740,
+      "n_speakers": 4,
+      "metrics": {
+        "standard_der": 32.0,
+        "standard_miss": 7.32,
+        "standard_conf": 22.72,
+        "standard_fa": 1.96,
+        "overlap_aware_der": 14.3,
+        "coverage": 92.68,
+        "n_ref_speakers": 4,
+        "n_hyp_speakers": 4,
+        "speech_frames": 149155,
+        "speaker_frames": 204933
+      },
+      "elapsed_s": 152.3
+    },
+    {
+      "dataset": "R8003_M8001",
+      "audio": "R8003_M8001_MS801.wav",
+      "n_segments": 829,
+      "n_speakers": 4,
+      "metrics": {
+        "standard_der": 26.75,
+        "standard_miss": 6.98,
+        "standard_conf": 14.37,
+        "standard_fa": 5.39,
+        "overlap_aware_der": 15.33,
+        "coverage": 93.02,
+        "n_ref_speakers": 4,
+        "n_hyp_speakers": 4,
+        "speech_frames": 187728,
+        "speaker_frames": 226597
+      },
+      "elapsed_s": 222.1
+    },
+    {
+      "dataset": "R8007_M8010",
+      "audio": "R8007_M8010_MS803.wav",
+      "n_segments": 941,
+      "n_speakers": 2,
+      "metrics": {
+        "standard_der": 60.29,
+        "standard_miss": 6.57,
+        "standard_conf": 53.07,
+        "standard_fa": 0.65,
+        "overlap_aware_der": 35.36,
+        "coverage": 93.43,
+        "n_ref_speakers": 4,
+        "n_hyp_speakers": 2,
+        "speech_frames": 182212,
+        "speaker_frames": 325228
+      },
+      "elapsed_s": 223.3
+    },
+    {
+      "dataset": "R8007_M8011",
+      "audio": "R8007_M8011_MS806.wav",
+      "n_segments": 831,
+      "n_speakers": 2,
+      "metrics": {
+        "standard_der": 43.94,
+        "standard_miss": 5.38,
+        "standard_conf": 36.85,
+        "standard_fa": 1.7,
+        "overlap_aware_der": 33.85,
+        "coverage": 94.62,
+        "n_ref_speakers": 4,
+        "n_hyp_speakers": 2,
+        "speech_frames": 180195,
+        "speaker_frames": 232653
+      },
+      "elapsed_s": 214.6
+    },
+    {
+      "dataset": "R8008_M8013",
+      "audio": "R8008_M8013_MS807.wav",
+      "n_segments": 508,
+      "n_speakers": 4,
+      "metrics": {
+        "standard_der": 58.24,
+        "standard_miss": 22.87,
+        "standard_conf": 30.23,
+        "standard_fa": 5.14,
+        "overlap_aware_der": 52.64,
+        "coverage": 77.13,
+        "n_ref_speakers": 3,
+        "n_hyp_speakers": 4,
+        "speech_frames": 202076,
+        "speaker_frames": 235084
+      },
+      "elapsed_s": 242.6
+    },
+    {
+      "dataset": "R8009_M8018",
+      "audio": "R8009_M8018_MS809.wav",
+      "n_segments": 725,
+      "n_speakers": 2,
+      "metrics": {
+        "standard_der": 18.69,
+        "standard_miss": 5.9,
+        "standard_conf": 6.87,
+        "standard_fa": 5.92,
+        "overlap_aware_der": 14.86,
+        "coverage": 94.1,
+        "n_ref_speakers": 2,
+        "n_hyp_speakers": 2,
+        "speech_frames": 149466,
+        "speaker_frames": 161100
+      },
+      "elapsed_s": 220.2
+    },
+    {
+      "dataset": "R8009_M8019",
+      "audio": "R8009_M8019_MS810.wav",
+      "n_segments": 727,
+      "n_speakers": 2,
+      "metrics": {
+        "standard_der": 21.75,
+        "standard_miss": 7.31,
+        "standard_conf": 6.43,
+        "standard_fa": 8.01,
+        "overlap_aware_der": 17.46,
+        "coverage": 92.69,
+        "n_ref_speakers": 2,
+        "n_hyp_speakers": 2,
+        "speech_frames": 172080,
+        "speaker_frames": 190816
+      },
+      "elapsed_s": 298.3
+    },
+    {
+      "dataset": "R8009_M8020",
+      "audio": "R8009_M8020_MS810.wav",
+      "n_segments": 794,
+      "n_speakers": 2,
+      "metrics": {
+        "standard_der": 17.54,
+        "standard_miss": 6.57,
+        "standard_conf": 5.71,
+        "standard_fa": 5.26,
+        "overlap_aware_der": 13.08,
+        "coverage": 93.43,
+        "n_ref_speakers": 2,
+        "n_hyp_speakers": 2,
+        "speech_frames": 174410,
+        "speaker_frames": 186942
+      },
+      "elapsed_s": 279.6
+    }
+  ],
+  "summary": {
+    "n_datasets": 8,
+    "mean_standard_der": 34.9,
+    "mean_overlap_aware_der": 24.61,
+    "mean_coverage": 91.39,
+    "n_speakers": [
+      4,
+      4,
+      2,
+      2,
+      4,
+      2,
+      2,
+      2
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "meeting_type": "高层周会",
+  "type": "meeting",
+  "title": "20260913会议记录",
+  "datetime": "2026年9月13日上午9:30",
+  "location": "203会议室",
+  "attendees_present": [
+    "张三",
+    "李四",
+    "王五",
+    "赵六",
+    "钱七"
+  ],
+  "attendees_absent": [],
+  "attendees_non_voting": [
+    "梁八"
+  ],
+  "host": "张三",
+  "recorder": "许九",
+  "reviewer": "梁八",
+  "topics": [
+    "大丰成衣车间投资项目"
+  ]
+}

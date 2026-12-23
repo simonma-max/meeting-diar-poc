@@ -1,0 +1,103 @@
+[project]
+name = "meeting-minutes-agent"
+version = "0.1.0"
+description = "Meeting Minutes Agent - 会议纪要 Pipeline"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "addict>=2.4.0",
+    "audiosronnx",
+    "datasets>=5.0.1",
+    "dotenv>=0.9.9",
+    "fastapi[standard]>=0.141.1",
+    "filelock>=3.0",
+    "funasr>=1.4.15",
+    "jinja2>=3.1.6",
+    "jiwer>=4.0.0",
+    "librosa>=1.0.0",
+    "modelscope>=1.40.1",
+    "numpy>=2.5.3",
+    "onnxruntime-ggml>=0.2.0",
+    "openai>=3.14.1",
+    "pyannote-metrics>=4.1",
+    "pydantic>=2.13.5",
+    "pyyaml>=6.0.3",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "silero-vad>=6.2.1",
+    "simplejson>=4.1.2",
+    "sortedcontainers>=2.4.0",
+    "soundfile>=0.14.0",
+    "uvicorn[standard]>=0.53.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "pytest-cov>=7.1.0",
+    "pytest-env>=1.7.1",
+    "pytest-randomly>=5.0.0",
+    "pytest-timeout>=2.4.0",
+    "ruff>=0.16.8",
+]
+baseline = [
+    "jiwer>=4.0.0",
+    "pyannote-metrics>=4.1",
+]
+eval = [
+    "scikit-learn>=1.3",
+]
+
+[project.scripts]
+meeting-minutes = "meeting_minutes_agent.cli:app"
+
+[[tool.uv.index]]
+name = "custom"
+url = "https://pypi.org/simple"
+
+[tool.uv.sources]
+audiosronnx = { git = "https://github.com/TigreGotico/audiosronnx.git" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/meeting_minutes_agent"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = [
+  "-ra",
+  "--strict-markers",
+  "--strict-config",
+  "--import-mode=importlib",
+]
+markers = [
+    "unit: 单元测试，纯逻辑或可完全 mock",
+    "integration: 集成测试，多模块协作",
+    "e2e: 端到端测试，需要真实服务",
+    "contract: 外部服务契约测试",
+    "slow: 慢测试",
+    "network: 需要网络",
+    "llm: 需要真实 LLM",
+    "audio: 需要音频/模型",
+    "gpu: 需要 GPU",
+    "deprecated: 已废弃功能，保留用于回归验证",
+]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+branch = true
+source = ["meeting_minutes_agent"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 40
+
+# 测试环境变量 — 从 tests/test_config.yaml 加载（不覆盖已设置的环境变量）
+[tool.pytest_env]
+MEETING_MINUTES_CONFIG = "tests/test_config.yaml"

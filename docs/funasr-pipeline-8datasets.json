@@ -1,0 +1,202 @@
+{
+  "rows": [
+    {
+      "dataset": "R8001_M8004",
+      "run_dir": "F:\\learn\\cursor_projects\\meeting_minutes_agent-rewrite\\outputs\\funasr_raw_2026-12-23\\R8001_M8004_MS801_f5a719e6_meeting_moss_v2",
+      "funasr_raw_full": {
+        "standard_der": 32.0,
+        "overlap_aware_der": 14.3,
+        "coverage": 92.68,
+        "n_speakers": 4
+      },
+      "funasr_raw_chunks": {
+        "standard_der": 90.34,
+        "overlap_aware_der": 91.28,
+        "coverage": 94.62,
+        "n_speakers": 33
+      },
+      "funasr_chunks_plus_program": {
+        "standard_der": 29.7,
+        "overlap_aware_der": 13.23,
+        "coverage": 97.68,
+        "n_speakers": 5
+      }
+    },
+    {
+      "dataset": "R8003_M8001",
+      "run_dir": "F:\\learn\\cursor_projects\\meeting_minutes_agent-rewrite\\outputs\\funasr_raw_2026-12-23\\R8003_M8001_MS801_33fc9405_meeting_moss_v2",
+      "funasr_raw_full": {
+        "standard_der": 26.75,
+        "overlap_aware_der": 15.33,
+        "coverage": 93.02,
+        "n_speakers": 4
+      },
+      "funasr_raw_chunks": {
+        "standard_der": 100.6,
+        "overlap_aware_der": 100.11,
+        "coverage": 94.02,
+        "n_speakers": 42
+      },
+      "funasr_chunks_plus_program": {
+        "standard_der": 23.33,
+        "overlap_aware_der": 11.17,
+        "coverage": 98.55,
+        "n_speakers": 4
+      }
+    },
+    {
+      "dataset": "R8007_M8010",
+      "run_dir": "F:\\learn\\cursor_projects\\meeting_minutes_agent-rewrite\\outputs\\funasr_raw_2026-12-23\\R8007_M8010_MS803_d92169f2_meeting_moss_v2_v4",
+      "funasr_raw_full": {
+        "standard_der": 60.29,
+        "overlap_aware_der": 35.36,
+        "coverage": 93.43,
+        "n_speakers": 2
+      },
+      "funasr_raw_chunks": {
+        "standard_der": 95.47,
+        "overlap_aware_der": 89.93,
+        "coverage": 94.16,
+        "n_speakers": 36
+      },
+      "funasr_chunks_plus_program": {
+        "standard_der": 42.93,
+        "overlap_aware_der": 36.81,
+        "coverage": 96.42,
+        "n_speakers": 4
+      }
+    },
+    {
+      "dataset": "R8007_M8011",
+      "run_dir": "F:\\learn\\cursor_projects\\meeting_minutes_agent-rewrite\\outputs\\funasr_raw_2026-12-23\\R8007_M8011_MS806_c2140f54_meeting_moss_v2",
+      "funasr_raw_full": {
+        "standard_der": 43.94,
+        "overlap_aware_der": 33.85,
+        "coverage": 94.62,
+        "n_speakers": 2
+      },
+      "funasr_raw_chunks": {
+        "standard_der": 91.27,
+        "overlap_aware_der": 90.8,
+        "coverage": 94.74,
+        "n_speakers": 35
+      },
+      "funasr_chunks_plus_program": {
+        "standard_der": 23.34,
+        "overlap_aware_der": 12.41,
+        "coverage": 97.64,
+        "n_speakers": 4
+      }
+    },
+    {
+      "dataset": "R8008_M8013",
+      "run_dir": "F:\\learn\\cursor_projects\\meeting_minutes_agent-rewrite\\outputs\\funasr_raw_2026-12-23\\R8008_M8013_MS807_aa22327e_meeting_moss_v2",
+      "funasr_raw_full": {
+        "standard_der": 58.24,
+        "overlap_aware_der": 52.64,
+        "coverage": 77.13,
+        "n_speakers": 4
+      },
+      "funasr_raw_chunks": {
+        "standard_der": 95.16,
+        "overlap_aware_der": 95.26,
+        "coverage": 88.95,
+        "n_speakers": 42
+      },
+      "funasr_chunks_plus_program": {
+        "standard_der": 25.01,
+        "overlap_aware_der": 17.48,
+        "coverage": 93.53,
+        "n_speakers": 6
+      }
+    },
+    {
+      "dataset": "R8009_M8018",
+      "run_dir": "F:\\learn\\cursor_projects\\meeting_minutes_agent-rewrite\\outputs\\funasr_raw_2026-12-23\\R8009_M8018_MS809_6534df2c_meeting_moss_v2",
+      "funasr_raw_full": {
+        "standard_der": 18.69,
+        "overlap_aware_der": 14.86,
+        "coverage": 94.1,
+        "n_speakers": 2
+      },
+      "funasr_raw_chunks": {
+        "standard_der": 98.09,
+        "overlap_aware_der": 97.81,
+        "coverage": 95.05,
+        "n_speakers": 18
+      },
+      "funasr_chunks_plus_program": {
+        "standard_der": 17.16,
+        "overlap_aware_der": 11.91,
+        "coverage": 98.24,
+        "n_speakers": 2
+      }
+    },
+    {
+      "dataset": "R8009_M8019",
+      "run_dir": "F:\\learn\\cursor_projects\\meeting_minutes_agent-rewrite\\outputs\\funasr_raw_2026-12-23\\R8009_M8019_MS810_67e7c917_meeting_moss_v2",
+      "funasr_raw_full": {
+        "standard_der": 21.75,
+        "overlap_aware_der": 17.46,
+        "coverage": 92.69,
+        "n_speakers": 2
+      },
+      "funasr_raw_chunks": {
+        "standard_der": 97.91,
+        "overlap_aware_der": 96.78,
+        "coverage": 93.87,
+        "n_speakers": 20
+      },
+      "funasr_chunks_plus_program": {
+        "standard_der": 18.12,
+        "overlap_aware_der": 13.31,
+        "coverage": 98.53,
+        "n_speakers": 2
+      }
+    },
+    {
+      "dataset": "R8009_M8020",
+      "run_dir": "F:\\learn\\cursor_projects\\meeting_minutes_agent-rewrite\\outputs\\funasr_raw_2026-12-23\\R8009_M8020_MS810_51190a94_meeting_moss_v2",
+      "funasr_raw_full": {
+        "standard_der": 17.54,
+        "overlap_aware_der": 13.08,
+        "coverage": 93.43,
+        "n_speakers": 2
+      },
+      "funasr_raw_chunks": {
+        "standard_der": 97.32,
+        "overlap_aware_der": 97.07,
+        "coverage": 94.09,
+        "n_speakers": 20
+      },
+      "funasr_chunks_plus_program": {
+        "standard_der": 14.2,
+        "overlap_aware_der": 9.43,
+        "coverage": 98.68,
+        "n_speakers": 2
+      }
+    }
+  ],
+  "summary": {
+    "funasr_raw_chunks": {
+      "mean_standard_der": 95.77,
+      "mean_overlap_aware_der": 94.88,
+      "mean_coverage": 93.69
+    },
+    "funasr_chunks_plus_program": {
+      "mean_standard_der": 24.22,
+      "mean_overlap_aware_der": 15.72,
+      "mean_coverage": 97.41
+    },
+    "funasr_raw_full": {
+      "mean_standard_der": 34.9,
+      "mean_overlap_aware_der": 24.61,
+      "mean_coverage": 91.39
+    }
+  },
+  "config": {
+    "funasr_raw": "FunASR 1.4.15 default (paraformer-zh/FSMN-VAD/CT-Punc/CAM++), CPU, ncpu=4",
+    "pipeline": "stage 1-4 + stage 5 provider=funasr + stage 6-10; denoise.enabled=false; bridge.enabled=false; embedding.service=redimnet2; split target=240/min=120/max=240",
+    "note": "main table raw is full-audio FunASR raw; appendix A raw is stage-5 chunk raw"
+  }
+}

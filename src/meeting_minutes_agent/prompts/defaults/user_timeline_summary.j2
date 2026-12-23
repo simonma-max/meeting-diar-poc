@@ -1,0 +1,28 @@
+以下是一场会议按时间窗口切分后的多段记录。
+请为每个窗口生成一句话概括（不超过 50 个字符）。
+
+要求：
+- 保持原意，不增删信息
+- 使用陈述句，不用列表
+- 突出该窗口讨论的核心内容
+- 不要编造原文没有的信息
+
+输出 JSON 数组（不要包外层对象）：
+[
+  {"window_idx": 0, "summary": "概括内容"},
+  {"window_idx": 1, "summary": "概括内容"}
+]
+
+规则：
+- window_idx 必须与输入窗口编号一致
+- 每个窗口必须有对应输出
+- 如果某窗口内容无法概括，summary 留空字符串
+
+窗口列表：
+{% for w in windows %}
+[窗口 {{ w.idx }}] {{ w.start }} - {{ w.end }} ({{ w.dominant }})
+{% for s in w.sentences %}
+{{ s.speaker }}：{{ s.text }}
+{% endfor %}
+
+{% endfor %}

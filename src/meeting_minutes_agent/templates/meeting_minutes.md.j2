@@ -1,0 +1,49 @@
+**{{ meta.title }}会议记录**
+
+**摘要：**
+{{ summary if summary else "—" }}
+{% if meta.datetime or meta.location or meta.attendees_present or meta.attendees_absent or meta.attendees_non_voting or meta.host or meta.recorder or meta.reviewer %}
+
+{% if meta.datetime %}
+**会议时间：**{{ meta.datetime }}
+{% endif %}
+{% if meta.location %}
+**会议地点：**{{ meta.location }}
+{% endif %}
+{% if meta.attendees_present %}
+**出 席：**{{ meta.attendees_present | join("、") }}
+{% endif %}
+{% if meta.attendees_absent %}
+**缺 席：**{{ meta.attendees_absent | join("、") }}
+{% endif %}
+{% if meta.attendees_non_voting %}
+**列 席：**{{ meta.attendees_non_voting | join("、") }}
+{% endif %}
+{% if meta.host %}
+**会议主持：**{{ meta.host }}
+{% endif %}
+{% if meta.recorder %}
+**会议记录：**{{ meta.recorder }}
+{% endif %}
+{% if meta.reviewer %}
+**记录审核：**{{ meta.reviewer }}
+{% endif %}
+{% endif %}
+
+**会议内容：**
+{% for topic_block in topics %}
+**议题{{ loop.index }}、{{ topic_block.title }}**
+
+{% if topic_block.introduction %}
+{{ topic_block.introduction }}
+
+{% endif %}
+{% for opinion in topic_block.opinions %}
+**{{ opinion.speaker }}：**{{ opinion.text }}
+
+{% endfor %}
+{% if topic_block.resolution %}
+决议：{{ topic_block.resolution }}
+
+{% endif %}
+{% endfor %}
