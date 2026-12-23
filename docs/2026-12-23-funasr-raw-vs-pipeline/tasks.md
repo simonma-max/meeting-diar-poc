@@ -1,7 +1,7 @@
 # Meeting Diar — FunASR raw vs 我的管线 任务清单（tasks.md）
 
 > 阶段划分与出口标准见 `plan.md`；技术设计见 `spec.md`。
-> 日期：2026-12-23；完整项目分支 `feat/funasr-raw`；公开仓库本地 commit `88a8837`。
+> 日期：2026-12-23；完整项目分支 `feat/funasr-raw`；公开仓库 commit `88a8837`（已推送）。
 > 本仓库没有自动化测试套件；验收以 8 数据集结果、脚本 CLI smoke 与文档一致性为准，不虚构 pytest 结果。
 
 ## Phase 1 — FunASR raw baseline（P0）
@@ -73,12 +73,13 @@
   - 本目录 `plan.md`、`spec.md`、`tasks.md` 已创建；
   - 数字、配置、阶段名、文件路径与仓库结果对应。
 
-- [ ] **4.4 远端发布与彻底清理（未完成）**
-  - 新仓库远端 push 曾失败（connection reset），需重试并确认 commit 已上线；
-  - `meeting-diar-poc-retired` 的彻底删除需 `delete_repo` 权限，尚未完成；
-  - GitHub profile、简历中的 Meeting 项目链接/指标尚未与本次最终结果同步。
+- [x] **4.4 发布与遗留清理（部分完成）**
+  - [x] 新仓库远端 push 成功，`main` 已上线（含 docs/ 与任务清单）；
+  - [x] GitHub profile 与 6 份简历中的 Meeting 指标已在本地同步；
+  - [x] profile 仓库远端 push 与最终远端确认（commit ed52dff）；
+  - [ ] `meeting-diar-poc-retired` 的彻底删除需 `delete_repo` 权限，尚未完成。
 
-**Phase 4 出口**：文档已落盘；本地 commit 可追踪；GitHub profile 已推送、6 份简历已在本地同步；新仓库远端 push、旧仓库删除仍以未完成状态明确记录，不伪装为已发布或已删除。
+**Phase 4 出口**：文档已落盘；新仓库已推送；GitHub profile 已推送、6 份简历已本地同步；旧仓库删除仍以未完成状态明确记录，不伪装为已删除。
 
 ## 收尾
 
@@ -99,7 +100,9 @@
   - [x] `main.py --help` 可加载；
   - 说明：本仓库没有 `tests/`；本次不新增自动化测试，未运行 `pytest`，不声明测试通过。
 
-- [ ] **Git 操作**
+- [x] **Git 操作**
   - [x] 新仓库本地 commit `88a8837` 已创建；
-  - [ ] 远端 push 重试；
-  - [ ] 收尾变更（如文档提交）最终确认。
+  - [x] 新仓库远端 push（main 已上线）；
+  - [x] 文档本地提交（commit 0803495）；
+  - [x] profile 仓库发布（commit ed52dff，已 push）；
+  - [ ] 旧仓库 `meeting-diar-poc-retired` 彻底删除（需 `delete_repo` 权限）。

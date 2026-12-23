@@ -1,7 +1,7 @@
 # Meeting Diar — FunASR raw vs 我的管线 实施计划（plan.md）
 
 > 日期：2026-12-23
-> 分支：`feat/funasr-raw`（完整项目工作分支）；公开仓库本地 commit `88a8837`
+> 分支：`feat/funasr-raw`（完整项目工作分支）；公开仓库 commit `88a8837`（已推送）
 > 权威规范：`docs/2026-12-23-funasr-raw-vs-pipeline/spec.md`（下称“规范文档”）
 > 问题来源：旧精简 POC 的失真结果（8 数据集平均 82.86 / 77.34）与 FunASR 默认 raw 基线；结果文件为 `docs/funasr-default-8datasets.json`、`docs/funasr-pipeline-8datasets.json`
 
@@ -13,7 +13,7 @@
 2. **建立 FunASR raw 基线**：使用 FunASR 1.4.15 默认 diarization（ASR + FSMN-VAD + PUNC + CAM++），在 8 个数据集上得到 34.90 / 24.61。
 3. **接入 stage 5**：把完整管线 stage 5 `moss_raw` 的 raw provider 换成 FunASR，其他阶段 1–4、6–10 保留；得到 24.22 / 15.72。
 4. **保留下处理消融**：同一份 stage 5 chunk raw（95.77 / 94.88）经过 stage 6–10 后为 24.22 / 15.72，用于单独说明后处理增益。
-5. **新仓库与文档落盘**：新仓库提交本地 commit `88a8837`，结果、配置、复现命令与文档可对应；远端发布与旧仓库清理的未完成状态单独记录；MOSS raw 不纳入本次比较。
+5. **新仓库与文档落盘**：新仓库提交本地 commit `88a8837`，远端 push 已成功；结果、配置、复现命令与文档可对应；旧仓库彻底删除的未完成状态单独记录；MOSS raw 不纳入本次比较。
 
 ## 2. 范围
 
@@ -33,7 +33,7 @@
 - MOSS-TD raw 单独基线：不做 raw 对比，也不放进主表；
 - bridge 启用效果：本次 B 沿用 post-fix 配置 `bridge.enabled=false`；
 - denoise、模型微调、阈值调优、新音频/新标注；
-- 已发现基础设施收尾：新仓库远端推送、旧仓库彻底删除、GitHub profile / 简历链接同步；
+- 已发现基础设施收尾：旧仓库彻底删除（需 `delete_repo` 权限）；
 - 旧 POC 的简化实现继续维护。
 
 ## 3. 阶段划分
@@ -76,9 +76,9 @@
 | 4.1 | 新公开仓库包含 8 数据集结果、README、脚本与配置 | 仓库 |
 | 4.2 | 旧 POC 改为私有并重命名为 `meeting-diar-poc-retired` | 撤下 |
 | 4.3 | 写入本目录 `plan.md / spec.md / tasks.md` | 文档 |
-| 4.4 | 记录新仓库推送、旧仓库删除、profile/简历同步的未完成状态 | 收尾 |
+| 4.4 | 记录新仓库推送/旧仓库删除/profile 简历同步的最终状态 | 收尾 |
 
-**Phase 4 出口**：本地 commit `88a8837` 可追踪；文档与结果 JSON 一致；未完成项如实写明。
+**Phase 4 出口**：本地 commit `88a8837` 已推送；文档与结果 JSON 一致；profile/简历已同步；旧仓库删除未完成项如实写明。
 
 ## 4. 关键设计决策（摘要，详见 spec.md）
 
@@ -112,7 +112,7 @@
 | 主表不是单变量 ablation：整段 raw vs chunk raw + 完整管线 | 附录 A 单列同一 chunk raw 的 stage 6–10 增益；文档写明不能混用 |
 | B 沿用 `bridge.enabled=false`，桥接效果未被验证 | 在 README/spec 明确配置；启用 bridge 另做实验 |
 | 音频、模型、评估集不随仓库分发 | 文档给出原项目路径/模型名与命令；结果 JSON 保留配置 |
-| 新仓库远端 push 失败、旧仓库删除受 `delete_repo` 权限限制 | 在 tasks 中标记未完成；不伪称已发布/已删除 |
+| 旧仓库删除受 `delete_repo` 权限限制 | 在 tasks 中标记未完成；不伪称已删除 |
 | 新仓库无自动化测试 | 不虚构 pytest；验收以 8 数据集结果、CLI smoke 与文档一致性为准 |
 
 ## 7. 质量门禁（每阶段出口必过）
